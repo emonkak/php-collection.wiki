@@ -9,10 +9,25 @@
 
 [`Emonkak\Collection\Collection`](https://github.com/emonkak/php-collection/blob/master/src/Collection.php)のAPIリファレンスです。
 
-インスタンスメソッドはすべて[`Emonkak\Collection\Enumerable`](https://github.com/emonkak/php-collection/blob/master/src/Enumerable.php)で実装されているので、
+### Enumerable Trait
+
+`Emonkak\Collection\Collection`のインスタンスメソッドはすべて[`Emonkak\Collection\Enumerable`](https://github.com/emonkak/php-collection/blob/master/src/Enumerable.php)で実装されているので、
 これを`use`することで任意のクラスでこれらのメソッドを呼び出すこともできます。
 
 エイリアスメソッドについては[`Emonkak\Collection\EnumerableAliases`](https://github.com/emonkak/php-collection/blob/master/src/EnumerableAliases.php)で実装されています。
+
+### Accessor Expression
+
+`$valueSelector`のようにselectorと付いたパラメータには関数の他、配列とオブジェクトのアクセサーを表す文字列を渡すことができます。
+配列に対するアクセサーは`[foo]`のように、オブジェクトに対するアクセサーは`foo`のように表記します。
+ネストした配列・オブジェクトに対するアクセサーを`foo.[bar].baz`のように定義することもできます。
+
+```php
+Collection::from([['foo' => 1], ['foo' => 2]])
+  ->map('[foo]')
+  ->toList()
+// => [1, 2]
+```
 
 ### Collection::from(Traversable|mixed[] $source): Collection
 
@@ -20,7 +35,6 @@
 
 ```php
 Collection::from([1, 2, 3]);
-
 Collection::from(new \ArrayIterator([1, 2, 3]));
 ```
 
@@ -523,7 +537,7 @@ $stooges = [
     ['name' => 'larry', 'age' => 50],
     ['name' => 'curly', 'age' => 60]
 ];
-Collection::from($stooges)->min( 'age');
+Collection::from($stooges)->min('age');
 // => ["name" => "moe", "age" => 40]
 ```
 
