@@ -360,7 +360,7 @@ $stooges = [
     ['name' => 'larry', 'age' => 50],
     ['name' => 'curly', 'age' => 60]
 ];
-Collection::from($stooges)->pluck('name');
+Collection::from($stooges)->pluck('[name]');
 // => ["moe", "larry", "curly"]
 ```
 
@@ -507,7 +507,7 @@ $stooges = [
     ['name' => 'larry', 'age' => 50],
     ['name' => 'curly', 'age' => 60]
 ];
-Collection::from($stooges)->max('age');
+Collection::from($stooges)->max('[age]');
 // => ["name" => "curly", "age" => 60]
 ```
 
@@ -537,7 +537,7 @@ $stooges = [
     ['name' => 'larry', 'age' => 50],
     ['name' => 'curly', 'age' => 60]
 ];
-Collection::from($stooges)->min('age');
+Collection::from($stooges)->min('[age]');
 // => ["name" => "moe", "age" => 40]
 ```
 
@@ -610,7 +610,7 @@ $stooges = [
     ['name' => 'larry', 'age' => 50],
     ['name' => 'curly', 'age' => 60]
 ];
-Collection::from(stooges)->indexBy('age');
+Collection::from(stooges)->indexBy('[age]');
 // => [
 //   40 => ['name' => 'moe', 'age' => 40],
 //   50 => ['name' => 'larry', 'age' => 50],
