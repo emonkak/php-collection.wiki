@@ -264,7 +264,7 @@ $members = [
     ['name' => 'Yoko Hikasa', 'age' => 27],
     ['name' => 'Kana Hanazawa', 'age' => 24]
 ];
-Collection::from($members)->where(['age' => 24]);
+Collection::from($members)->where(['[age]' => 24]);
 // => [
 //   ["name" => "Yuka Iguchi", "age" => 24],
 //   ["name" => "Kana Hanazawa", "age" => 24]
@@ -281,7 +281,7 @@ $members = [
     ['name' => 'Yukari Tamura', 'age' => 17],
     ['name' => 'Yui Horie', 'age' => 17]
 ];
-Collection::from($members)->findWhere(['age' => 17]);
+Collection::from($members)->findWhere(['[age]' => 17]);
 // => ["name" => "Yukari Tamura", "age" => 17]
 ```
 
